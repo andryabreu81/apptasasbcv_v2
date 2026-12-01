@@ -7,6 +7,7 @@ import { CurrencyCards } from './components/CurrencyCards';
 import { Converter } from './components/Converter';
 import { RatesTable } from './components/RatesTable';
 import { HistoricoTable } from './components/HistoricoTable';
+import { HistoricoChart } from './components/HistoricoChart';
 import { ConfigModal } from './components/ConfigModal';
 import { fetchBCVRates, getStoredApiUrl, saveStoredApiUrl, getStoredRefreshInterval, saveStoredRefreshInterval } from './services/api';
 
@@ -17,7 +18,7 @@ export function App() {
   });
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('dashboard');
-  
+
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
   const [isMock, setIsMock] = useState(false);
@@ -73,12 +74,12 @@ export function App() {
 
   useEffect(() => {
     loadRates();
-    
+
     if (refreshInterval > 0) {
       const intervalId = setInterval(() => {
         loadRates();
       }, refreshInterval * 60000);
-      
+
       return () => clearInterval(intervalId);
     }
   }, [loadRates, refreshInterval]);
@@ -140,7 +141,7 @@ export function App() {
           <DateBanner data={data} isMock={isMock} />
 
           {/* Quick Metrics (visible on dashboard) */}
-          {activeTab === 'dashboard' && <QuickMetrics rates={ratesList} />}
+          {/* activeTab === 'dashboard' && <QuickMetrics rates={ratesList} />*/}
 
           {/* Tab Views */}
           {activeTab === 'dashboard' && (
@@ -148,7 +149,7 @@ export function App() {
               {/* Currency KPI Cards */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <h3 className="card-title">Cotizaciones Principales BCV</h3>
-                <button 
+                <button
                   className="btn btn-sm btn-outline-primary"
                   onClick={() => setActiveTab('table')}
                 >
@@ -156,43 +157,47 @@ export function App() {
                 </button>
               </div>
 
-              <CurrencyCards 
-                rates={ratesList} 
-                onSelectForCalc={handleSelectForCalc} 
+              <CurrencyCards
+                rates={ratesList}
+                onSelectForCalc={handleSelectForCalc}
               />
 
               {/* Calculator Section */}
-              <Converter 
-                rates={ratesList} 
-                defaultCurrency={selectedCurrencyForCalc} 
+              <Converter
+                rates={ratesList}
+                defaultCurrency={selectedCurrencyForCalc}
               />
             </>
           )}
 
           {activeTab === 'calculator' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <Converter 
-                rates={ratesList} 
-                defaultCurrency={selectedCurrencyForCalc} 
+              <Converter
+                rates={ratesList}
+                defaultCurrency={selectedCurrencyForCalc}
               />
-              <RatesTable 
-                rates={ratesList} 
-                rawData={data} 
-                onSelectForCalc={handleSelectForCalc} 
+              <RatesTable
+                rates={ratesList}
+                rawData={data}
+                onSelectForCalc={handleSelectForCalc}
               />
             </div>
           )}
 
           {activeTab === 'table' && (
-            <RatesTable 
-              rates={ratesList} 
-              rawData={data} 
-              onSelectForCalc={handleSelectForCalc} 
+            <RatesTable
+              rates={ratesList}
+              rawData={data}
+              onSelectForCalc={handleSelectForCalc}
             />
           )}
 
           {activeTab === 'history' && (
             <HistoricoTable />
+          )}
+
+          {activeTab === 'charts' && (
+            <HistoricoChart />
           )}
         </main>
 

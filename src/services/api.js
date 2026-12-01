@@ -58,7 +58,9 @@ export const saveStoredRefreshInterval = (minutes) => {
 
 export const getHistoricoApiUrl = () => {
   const current = getStoredApiUrl();
-  return current.replace('getValoresBCV', 'getHistoricoBCV');
+  return current.includes('getValoresBCV')
+    ? current.replace('getValoresBCV', 'getHistoricoBCV')
+    : DEFAULT_HISTORICO_URL;
 };
 
 export const fetchBCVRates = async (customUrl = null) => {
@@ -134,7 +136,8 @@ export const fetchHistoricoBCV = async (filters = {}) => {
     params.append('limit', filters.limit);
   }
 
-  const urlWithParams = `${baseUrl}?${params.toString()}`;
+  const queryString = params.toString();
+  const urlWithParams = queryString ? `${baseUrl}?${queryString}` : baseUrl;
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 8000);
 

@@ -6,6 +6,7 @@ import {
   Calculator,
   Table,
   Database,
+  BarChart3,
   TrendingUp,
   Settings,
   Building2,
@@ -103,6 +104,17 @@ export const Sidebar = ({
               <Database size={18} className="menu-icon" />
               <span>Históricos</span>
               <span className="menu-badge bg-label-success">BD</span>
+            </button>
+          </li>
+
+          <li>
+            <button
+              className={`menu-item ${activeTab === 'charts' ? 'active' : ''}`}
+              onClick={() => { onSelectTab('charts'); onClose(); }}
+            >
+              <BarChart3 size={18} className="menu-icon" />
+              <span>Gráficos</span>
+              <span className="menu-badge bg-label-warning">Evolución</span>
             </button>
           </li>
 
