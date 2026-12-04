@@ -159,6 +159,7 @@ export function App() {
 
               <CurrencyCards
                 rates={ratesList}
+                fechaValor={data?.fechaValor}
                 onSelectForCalc={handleSelectForCalc}
               />
 

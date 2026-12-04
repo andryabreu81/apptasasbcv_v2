@@ -436,87 +436,114 @@ body {
   padding: 1.5rem;
 }
 
-/* KPI Currency Cards Grid */
+/* KPI Currency Cards Grid (2 cards per row: USD & EUR top, COP & RUB bottom) */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
 }
 
 .currency-kpi-card {
-  padding: 1.25rem;
+  padding: 1.5rem 1.65rem;
   border-top: 4px solid var(--bs-primary);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.15rem;
 }
 
 .kpi-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .currency-flag-badge {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--bs-border-radius);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
 }
 
 .kpi-currency-info {
   display: flex;
   flex-direction: column;
+  gap: 0.15rem;
 }
 
 .kpi-currency-code {
-  font-size: 1.15rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: var(--bs-heading-color);
+  line-height: 1.15;
 }
 
 .kpi-country-name {
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   color: #a1acb8;
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.kpi-valor-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-primary-light);
+  color: var(--bs-primary);
+  font-size: 0.875rem;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.kpi-valor-date-label {
+  font-weight: 600;
+  color: var(--bs-body-color);
+}
+
+.kpi-valor-date-val {
+  font-weight: 800;
+  color: var(--bs-primary);
+  letter-spacing: 0.2px;
 }
 
 .kpi-rate-display {
   background-color: var(--bs-body-bg);
-  padding: 0.75rem 1rem;
+  padding: 0.9rem 1.15rem;
   border-radius: var(--bs-border-radius);
   border: 1px solid var(--bs-border-color-light);
 }
 
 .kpi-rate-label {
-  font-size: 0.6875rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
   color: #a1acb8;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
 }
 
 .kpi-rate-number {
-  font-size: 1.5rem;
+  font-size: 1.85rem;
   font-weight: 800;
   color: var(--bs-heading-color);
   letter-spacing: -0.5px;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
 }
 
 /* Side-by-side Rates Grid */
 .kpi-rates-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
+  gap: 0.85rem;
 }
 
 .kpi-rate-box {
   background-color: var(--bs-body-bg);
-  padding: 0.6rem 0.55rem;
+  padding: 0.95rem 1.05rem;
   border-radius: var(--bs-border-radius);
   border: 1px solid var(--bs-border-color-light);
   display: flex;
@@ -532,33 +559,33 @@ body {
 }
 
 .kpi-rate-box .kpi-rate-label {
-  font-size: 0.6875rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
   color: #a1acb8;
-  letter-spacing: 0.5px;
-  margin-bottom: 0.2rem;
+  letter-spacing: 0.65px;
+  margin-bottom: 0.35rem;
 }
 
 .kpi-rate-box .kpi-rate-number {
-  font-size: 1.05rem;
+  font-size: clamp(1.3rem, 2.05vw, 1.85rem);
   font-weight: 800;
   color: var(--bs-heading-color);
-  letter-spacing: -0.4px;
+  letter-spacing: -0.5px;
   display: flex;
   align-items: baseline;
   margin-top: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .kpi-rate-currency {
-  font-size: 0.78rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
   font-weight: 700;
   color: var(--bs-primary);
-  margin-right: 0.2rem;
+  margin-right: 0.3rem;
   flex-shrink: 0;
 }
 
@@ -571,20 +598,34 @@ body {
 }
 
 .kpi-rate-box.kpi-rate-compra {
-  border-left: 3px solid var(--bs-success);
+  border-left: 4px solid var(--bs-success);
 }
 
 .kpi-rate-box.kpi-rate-venta {
-  border-left: 3px solid var(--bs-primary);
+  border-left: 4px solid var(--bs-primary);
 }
 
 .kpi-footer-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.75rem;
+  padding-top: 0.9rem;
   border-top: 1px solid var(--bs-border-color-light);
-  font-size: 0.8125rem;
+  font-size: 0.95rem;
+}
+
+.kpi-footer-label {
+  font-size: 0.78rem;
+  color: #a1acb8;
+  display: block;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 0.15rem;
+}
+
+.kpi-footer-value {
+  font-size: 1.05rem;
+  font-weight: 800;
 }
 
 .kpi-compra-val {
@@ -1139,6 +1180,12 @@ body {
   }
 }
 
+@media (max-width: 767.98px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 575.98px) {
   .layout-navbar {
     margin: 0.75rem 0.75rem 0 0.75rem;
@@ -1154,7 +1201,7 @@ body {
     display: none;
   }
 
-  .kpi-grid {
+  .kpi-rates-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Calculator, ArrowUpRight } from 'lucide-react';
-import { getCurrencyMeta, formatRate, calculateSpread } from '../utils/formatters';
+import { Calculator, Calendar } from 'lucide-react';
+import { getCurrencyMeta, formatRate, calculateSpread, formatShortDate, formatDateSpanish } from '../utils/formatters';
 import { FlagIcon } from './FlagIcon';
 
 // Ordering priority requested: 1. USD, 2. EUR, 3. COP, 4. RUB
@@ -11,10 +11,10 @@ const CURRENCY_ORDER = {
   RUB: 4,
 };
 
-export const CurrencyCards = ({ rates = [], onSelectForCalc }) => {
+export const CurrencyCards = ({ rates = [], fechaValor = '', onSelectForCalc }) => {
   const sortedRates = [...rates].sort((a, b) => {
-    const pA = CURRENCY_ORDER[a.moneda?.toUpperCase()] || 99;
-    const pB = CURRENCY_ORDER[b.moneda?.toUpperCase()] || 99;
+    const pA = CURRENCY_ORDER[a.moneda?.toUpperCase().trim()] || 99;
+    const pB = CURRENCY_ORDER[b.moneda?.toUpperCase().trim()] || 99;
     return pA - pB;
   });
 
@@ -23,6 +23,8 @@ export const CurrencyCards = ({ rates = [], onSelectForCalc }) => {
       {sortedRates.map((item) => {
         const meta = getCurrencyMeta(item.moneda);
         const spread = calculateSpread(item.compra, item.venta);
+        const rawValDate = item.fechaValor || item.fecha_valor || fechaValor;
+        const cleanValDate = rawValDate ? String(rawValDate).split('T')[0] : '';
 
         return (
           <div 
@@ -32,13 +34,13 @@ export const CurrencyCards = ({ rates = [], onSelectForCalc }) => {
           >
             {/* Header */}
             <div className="kpi-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <FlagIcon code={item.moneda} size={36} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                <FlagIcon code={item.moneda} size={46} />
                 <div className="kpi-currency-info">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <span className="kpi-currency-code">{item.moneda}</span>
                     {meta.popular && (
-                      <span className="badge bg-label-success" style={{ fontSize: '0.65rem' }}>
+                      <span className="badge bg-label-success" style={{ fontSize: '0.75rem', padding: '0.3rem 0.6rem' }}>
                         Popular
                       </span>
                     )}
@@ -50,9 +52,19 @@ export const CurrencyCards = ({ rates = [], onSelectForCalc }) => {
               {/* Spread Badge */}
               <span 
                 className={`badge badge-pill ${spread.percentage > 0.5 ? 'bg-label-warning' : 'bg-label-primary'}`}
+                style={{ fontSize: '0.85rem', padding: '0.45rem 0.85rem' }}
               >
                 {spread.formatted}
               </span>
+            </div>
+
+            {/* Fecha Valor Vigente */}
+            <div className="kpi-valor-date" title={cleanValDate ? formatDateSpanish(cleanValDate) : ''}>
+              <Calendar size={15} />
+              <span className="kpi-valor-date-label">Fecha valor vigente:</span>
+              <strong className="kpi-valor-date-val">
+                {cleanValDate ? formatShortDate(cleanValDate) : '--/--/----'}
+              </strong>
             </div>
 
             {/* Rates Grid: Compra & Venta side-by-side with equal visual weight */}
@@ -77,19 +89,19 @@ export const CurrencyCards = ({ rates = [], onSelectForCalc }) => {
             {/* Footer with Spread Diff & Margen */}
             <div className="kpi-footer-row">
               <div>
-                <span style={{ fontSize: '0.7rem', color: '#a1acb8', display: 'block', fontWeight: 700 }}>
+                <span className="kpi-footer-label">
                   DIFERENCIAL
                 </span>
-                <span style={{ fontWeight: 700, color: 'var(--bs-warning-dark)' }}>
+                <span className="kpi-footer-value" style={{ color: 'var(--bs-warning-dark)' }}>
                   Bs. {spread.diffFormatted}
                 </span>
               </div>
 
               <div style={{ textAlign: 'right' }}>
-                <span style={{ fontSize: '0.7rem', color: '#a1acb8', display: 'block', fontWeight: 700 }}>
+                <span className="kpi-footer-label">
                   MARGEN (SPREAD)
                 </span>
-                <span style={{ fontWeight: 700, color: 'var(--bs-primary)' }}>
+                <span className="kpi-footer-value" style={{ color: 'var(--bs-primary)' }}>
                   {spread.formatted}
                 </span>
               </div>
@@ -97,11 +109,11 @@ export const CurrencyCards = ({ rates = [], onSelectForCalc }) => {
 
             {/* Quick Action Button */}
             <button 
-              className="btn btn-outline-primary btn-sm"
-              style={{ width: '100%', marginTop: '0.25rem' }}
+              className="btn btn-outline-primary"
+              style={{ width: '100%', marginTop: '0.25rem', fontSize: '0.9375rem', padding: '0.6rem 1rem' }}
               onClick={() => onSelectForCalc(item.moneda)}
             >
-              <Calculator size={14} />
+              <Calculator size={16} />
               <span>Calcular Conversión</span>
             </button>
           </div>
